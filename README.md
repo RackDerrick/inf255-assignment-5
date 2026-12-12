@@ -1,3 +1,40 @@
+1. **How to run it.** The commands someone needs after cloning your
+   repository, in order.
+
+All you need to do in a terminal is run npm install and npm run dev 
+
+2. **Component map.** For each of the three components, write:
+App.vue is responsible for owning the app’s data and managing loading, filtering, sorting, and adoption changes. It receives no props and emits no events.
+
+AnimalCard.vue is responsible for displaying one animal and providing its Adopt/Return button. It receives the animal prop from App.vue and emits the toggle event, which App.vue listens for to call toggleAdoption().
+
+AnimalControls.vue is responsible for displaying the filter buttons and sort menu. It receives the activeFilter prop from App.vue and emits filter and sort events, which App.vue listens for to update the active filter and sort option.
+
+3. **Trace a click.** Describe, step by step, everything that happens when the
+   user clicks **Adopt** on Luna, from the click until the card and the count
+   change on the page. Name the component, function, event, and data involved
+   at each step.
+
+In AnimalCard.vue, the user clicks Luna’s Adopt button. The button’s @click handler calls emit("toggle").
+AnimalCard.vue emits the toggle event to App.vue.
+App.vue receives toggle through @toggle="toggleAdoption(animal)".
+App.vue calls toggleAdoption(animal), passing Luna’s animal object.
+The toggleAdoption() function changes Luna’s adopted data property from false to true.
+Vue reacts to the change in animals and recomputes visibleAnimals and availableCount.
+Luna’s card updates from Available to Adopted, displays a gray background, and changes its button to Return.
+The animal count updates because availableCount now excludes Luna from the number of available animals.
+
+
+4. **Compare with Assignment 4.** In a few sentences: in Assignment 4, every
+   change ended with a call to `updateDisplay()`. Where did that work go in
+   Vue? What does Vue do for you now, and what do you still have to decide
+   yourself?
+
+
+In Assignment 4, updateDisplay() manually redrew the page after a state change. In Vue, this work is handled reactively: Vue updates the DOM when reactive data changes. Computed properties such as visibleAnimals and availableCount automatically recompute, while the components receive props and communicate changes through events. I still decide how the data is stored and updated, how filtering and sorting work, and how components divide responsibilities.
+
+
+
 # Assignment 5 — Vue Components and Events
 
 You will rebuild the animal adoption board from Assignment 4 in Vue. It will look
