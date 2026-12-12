@@ -10,6 +10,7 @@
 
 import { ref, computed } from "vue";
 import AnimalCard from "./components/AnimalCard.vue";
+import AnimalControls from "./components/AnimalControls.vue";
 
 // ------------------------------------
 // App Data
@@ -59,8 +60,39 @@ function toggleAdoption(animal) {
 // Filter, Sort, and Count
 // ------------------------------------
 
-// TODO 4: Create activeFilter and activeSort, the visibleAnimals and
-// availableCount computed properties, and setFilter() and setSort().
+const activeFilter = ref("all");
+const activeSort = ref("default");
+
+
+const visibleAnimals = computed(() => {
+	let visible = animals.value.slice();
+
+	if (activeFilter.value === "available") {
+		visible = visible.filter((a) => !a.adopted);
+	} else if (activeFilter.value === "adopted") {
+		visible = visible.filter((a) => a.adopted);
+	}
+
+	if (activeSort.value === "name") {
+		visible.sort((a, b) => a.name.localeCompare(b.name));
+	} else if (activeSort.value === "age") {
+		visible.sort((a, b) => a.age - b.age);
+	}
+
+	return visible;
+});
+
+const availableCount = computed(() => {
+	return animals.value.filter((a) => !a.adopted).length;
+});
+
+function setFilter(filter) {
+	activeFilter.value = filter;
+}
+
+function setSort(sort) {
+	activeSort.value = sort;
+}
 </script>
 
 <template>
@@ -73,17 +105,29 @@ function toggleAdoption(animal) {
 		<section aria-labelledby="animals-heading">
 			<h2 id="animals-heading">Animals</h2>
 
-			<!-- TODO 4: The available count goes here. -->
+			<p v-if="!loading && !error" id="animal-count">
+				{{ availableCount }} of {{ animals.length }} animals are available for adoption.
+			</p>
 
-			<!-- TODO 4: The AnimalControls component goes here. -->
+			<AnimalControls
+				:active-filter="activeFilter"
+				@filter="setFilter"
+				@sort="setSort"
+			/>
 
-	<div id="animal-list" aria-live="polite">
-		<p v-if="loading">Loading animals...</p>
-		<p v-else-if="error" class="error-message">{{ error }}</p>
-		<div v-else>
-			<AnimalCard v-for="animal in animals" :key="animal.id" :animal="animal" />
-		</div>
-	</div>
+			<div id="animal-list" aria-live="polite">
+				<p v-if="loading">Loading animals...</p>
+				<p v-else-if="error" class="error-message">{{ error }}</p>
+				<p v-else-if="visibleAnimals.length === 0" class="empty-message">There are no animals to show.</p>
+				<div v-else>
+					<AnimalCard
+						v-for="animal in visibleAnimals"
+						:key="animal.id"
+						:animal="animal"
+						@toggle="toggleAdoption(animal)"
+					/>
+				</div>
+			</div>
 		</section>
 	</main>
 </template>
