@@ -52,8 +52,9 @@ loadAnimals();
 // Adopt or Return an Animal
 // ------------------------------------
 
-// TODO 3: Write toggleAdoption(animal).
-
+function toggleAdoption(animal) {
+	animal.adopted = !animal.adopted;
+}
 // ------------------------------------
 // Filter, Sort, and Count
 // ------------------------------------

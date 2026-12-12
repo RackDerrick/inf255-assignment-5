@@ -10,8 +10,7 @@ function arrivalText(intakeDate) {
 	return `Arrived ${arrived.format("MMM D, YYYY")} (${dayjs().diff(arrived, "day")} days ago)`;
 }
 
-// TODO 3: Declare the toggle event with defineEmits().
-</script>
+const emit = defineEmits(["toggle"]);</script>
 
 <template>
 	<article class="animal-card" :class="{ adopted: animal.adopted }">
@@ -19,6 +18,5 @@ function arrivalText(intakeDate) {
 		<p>{{ animal.species }}, {{ animal.age }} years old</p>
 		<p>{{ arrivalText(animal.intakeDate) }}</p>
 		<p>{{ animal.adopted ? "Adopted" : "Available" }}</p>
-		<button type="button">{{ animal.adopted ? "Return" : "Adopt" }}</button>
-	</article>
+		<button type="button" @click="emit('toggle')">{{ animal.adopted ? "Return" : "Adopt" }}</button>	</article>
 </template>
